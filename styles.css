@@ -378,6 +378,21 @@ body {
 .list-item.in-view { opacity: 1; transform: scale(1); }
 .list-item:not(.in-view) { opacity: 0; transform: scale(0.95); }
 
+/* Starsze wpisy w liście — ukryte, dopóki przycisk .older-toggle nie doda .show-older */
+.scroll-list:not(.show-older) .list-item.older { display: none; }
+.older-toggle {
+    display: block;
+    margin: 0 auto 10px;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    color: #8ecae6;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
 /* --- DUZE PRZYCISKI MENU (zajecia.html, mb/pmb/spoleczna/statystyka, narzedzia) --- */
 .menu-buttons-container {
     display: flex;

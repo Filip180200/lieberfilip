@@ -147,6 +147,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // --- 4b. PRZYCISK "POKAZ STARSZE WPISY" (klasa .older-toggle, wpisy z klasa .older) ---
+
+    document.querySelectorAll('.older-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const list = btn.parentElement.querySelector('.scroll-list');
+            if (!list) return;
+            const open = list.classList.toggle('show-older');
+            btn.textContent = open ? btn.dataset.hide : btn.dataset.show;
+            setTimeout(() => refreshFns.get(list)?.(), 10);
+        });
+    });
+
     // --- 5. GRADIENTY ---
 
     lists.forEach(list => {
